@@ -1,0 +1,18 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Always
+ColumnLimit: 100
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterClass: true
+  AfterFunction: true
+  AfterControlStatement: Never
+  AfterStruct: true
+  BeforeCatch: false
+  BeforeElse: false
+PointerAlignment: Right
+ReferenceAlignment: Right
+QualifierAlignment: Right
+AccessModifierOffset: -4
+EmptyLineAfterAccessModifier: true

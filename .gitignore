@@ -1,0 +1,5 @@
+build/
+data/
+.vscode/*.log
+compile_commands.json
+.cache/
