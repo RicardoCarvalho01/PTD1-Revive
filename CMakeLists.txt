@@ -26,7 +26,7 @@ FetchContent_Declare(
 FetchContent_Declare(
     asio
     GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
-    GIT_TAG asio-1-36-0
+    GIT_TAG asio-1-28-2
 )
 
 FetchContent_GetProperties(asio)
