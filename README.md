@@ -16,8 +16,7 @@ Those projects are behavioral references for the original client/server protocol
 PTD1 Revive is a separate C++ implementation and does not depend on the PHP
 server.
 
-> **Status:** Early development. The account service is implemented; protocol
-> coverage is still being reverse-engineered.
+> **Status:** Early development. Local SQLite-backed account registration and login are implemented. The endpoints are provisional development APIs, not yet confirmed to match the original Flash client protocol.
 
 ## Goals
 
@@ -34,6 +33,7 @@ server.
 - Crow HTTP server
 - Asio
 - SQLite
+- OpenSSL (PBKDF2-HMAC-SHA-256 password hashing)
 - CMake + Ninja
 - GoogleTest
 - Docker
@@ -105,7 +105,39 @@ ctest --preset default
 ./build/default/ptd1-server
 ```
 
-The development server uses `127.0.0.1:8080`.
+The development server binds to `127.0.0.1:8080` by default and creates `data/ptd1.db`.
+Both settings can be overridden with command-line options or environment variables:
+
+```bash
+# Set the HTTP port
+./build/default/ptd1-server --port 9090
+
+# Set both the port and database path
+./build/default/ptd1-server --port 9090 --db-path ./data/dev.db
+
+# Or configure through the environment
+PTD1_PORT=9090 PTD1_DB_PATH=./data/dev.db ./build/default/ptd1-server
+
+# Print available options
+./build/default/ptd1-server --help
+```
+
+Command-line options take precedence over environment variables. `PTD1_PORT` accepts
+integers from `1` through `65535`; invalid values and unknown options cause startup to fail.
+
+### Local account API (provisional)
+
+These endpoints are for development and are **not yet claimed to be compatible** with the original Flash client's protocol.
+
+Register with `POST /api/accounts/register`:
+
+```json
+{"username":"trainer","password":"choose-a-password"}
+```
+
+Log in with `POST /api/accounts/login` using the same JSON shape. Passwords are stored as salted PBKDF2-HMAC-SHA-256 hashes, not plaintext. Registration returns `201` on success; login returns `200` on success and `401` for invalid credentials. Invalid request bodies return `400`.
+
+Account creation currently has no rate limiting, session issuance, or transport security. Keep this development service bound to localhost.
 
 ## Development
 
