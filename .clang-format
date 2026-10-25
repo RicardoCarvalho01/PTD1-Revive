@@ -15,4 +15,4 @@ PointerAlignment: Right
 ReferenceAlignment: Right
 QualifierAlignment: Right
 AccessModifierOffset: -4
-EmptyLineAfterAccessModifier: true
+EmptyLineAfterAccessModifier: Always
