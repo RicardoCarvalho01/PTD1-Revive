@@ -1,14 +1,16 @@
 #pragma once
 
+#include <optional>
 #include <string_view>
 
-struct Account;
+#include "account.hpp"
+
 
 class AccountRepository
 {
-public:
+    public:
+        virtual ~AccountRepository() = default;
 
-    virtual ~AccountRepository() = default;
-
-    virtual Account const *find(std::string_view username) = 0;
+        virtual std::optional<Account> find(std::string_view username) = 0;
+        virtual bool create(Account const &account) = 0;
 };
